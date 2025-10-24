@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  web:
+    build: ./web
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+  api:
+    build: ./api
+    environment:
+      - DATABASE_URL=postgresql://user:pass@db:5432/app
+    ports:
+      - "5000:5000"
+
+  db:
+    image: postgres:15
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+volumes:
+  dbdata:

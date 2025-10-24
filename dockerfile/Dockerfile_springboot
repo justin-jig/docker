@@ -1,0 +1,8 @@
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /build
+COPY . .
+RUN ./gradlew bootJar
+
+FROM eclipse-temurin:21-jre
+COPY --from=build /build/build/libs/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
